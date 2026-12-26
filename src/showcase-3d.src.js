@@ -206,6 +206,7 @@ function draw(dt) {
   const e = 1 - Math.exp(-dt * 4);
   open += (target - open) * (calm ? 1 : e * 0.8); spin += (0 - spin) * e * 0.7;
   if (!held) { drag += vel * dt; vel *= Math.exp(-dt * 3); tilt += (0 - tilt) * e; }
+  if (home) drag += (Math.round(drag / Math.PI / 2) * Math.PI * 2 - drag) * (calm ? 1 : e); // face the visitor
   if (!calm) scrollYaw += (scrolled() * 1.5 - scrollYaw) * Math.min(1, e * 2);
   pivot.rotation.set(tilt, cur.yaw + scrollYaw + drag + spin, 0);
   pivot.position.x = (cur.shift || 0) * open;
@@ -218,8 +219,8 @@ function pace(dt) { slow = dt > 0.034 ? slow + 1 : Math.max(0, slow - 1); if (sl
 function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(loop); } }
 
 /* ---- input ---- */
-let held = false, px = 0, py = 0, pt = 0;
-canvas.addEventListener('pointerdown', e => { held = true; px = e.clientX; py = e.clientY; pt = e.timeStamp; vel = 0; canvas.setPointerCapture(e.pointerId); root.classList.add('is-touched'); });
+let held = false, home = false, px = 0, py = 0, pt = 0;
+canvas.addEventListener('pointerdown', e => { held = true; home = false; px = e.clientX; py = e.clientY; pt = e.timeStamp; vel = 0; canvas.setPointerCapture(e.pointerId); root.classList.add('is-touched'); });
 canvas.addEventListener('pointermove', e => {
   if (!held) return; const d = (e.clientX - px) * 0.009, ms = Math.max(8, e.timeStamp - pt);
   drag += d; vel = calm ? 0 : THREE.MathUtils.clamp(d / ms * 1000, -6, 6);
@@ -228,9 +229,9 @@ canvas.addEventListener('pointermove', e => {
 });
 const drop = e => { if (e.timeStamp - pt > 80) vel = 0; held = false; };
 canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
-canvas.addEventListener('keydown', e => { const k = { ArrowLeft: -0.25, ArrowRight: 0.25 }[e.key]; if (k) { e.preventDefault(); drag += k; root.classList.add('is-touched'); } });
+canvas.addEventListener('keydown', e => { const k = { ArrowLeft: -0.25, ArrowRight: 0.25 }[e.key]; if (k) { e.preventDefault(); home = false; drag += k; root.classList.add('is-touched'); } });
 tabs.forEach(b => b.addEventListener('click', () => { select(b.dataset.kt3d); wake(); }));
-action.addEventListener('click', () => { clearTimeout(demo); target = target ? 0 : 1; label(); wake(); });
+action.addEventListener('click', () => { clearTimeout(demo); target = target ? 0 : 1; home = true; vel = 0; label(); wake(); });
 document.addEventListener('visibilitychange', wake);
 new ResizeObserver(() => { fit(); if (cur) draw(0); }).observe(stage);
 new IntersectionObserver(([e]) => {
