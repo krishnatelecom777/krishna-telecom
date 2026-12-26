@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c52"><meta name="description" content="Shop electronics and home appliances at Krishna Telecom & Electronics, Simalwara. Ask for the best price on WhatsApp."><title>Krishna Telecom & Electronics</title><link rel="stylesheet" href="storefront.css?v=44"><link rel="stylesheet" href="christmas-2026.css?v=2"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c52"><meta name="description" content="Shop electronics and home appliances at Krishna Telecom & Electronics, Simalwara. Ask for the best price on WhatsApp."><title>Krishna Telecom & Electronics</title><link rel="stylesheet" href="storefront.css?v=44"><link rel="stylesheet" href="christmas-2026.css?v=2"><link rel="stylesheet" href="showcase-3d.css?v=1"></head>
 <body>
 <header class="top-announce"><div class="wrap"><span>Krishna Telecom &amp; Electronics · Simalwara</span><a href="https://wa.me/919950499288" target="_blank" rel="noopener">Chat on WhatsApp</a></div></header>
 <header class="site-header"><div class="wrap header-row"><a class="brand" href="index.html"><span>KT</span><strong>Krishna Telecom<small>&amp; Electronics</small></strong></a><form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products or brands"><button type="submit" aria-label="Search">⌕</button></form><div class="header-quick-links"><a class="header-call" href="tel:+919950499288" aria-label="Call Krishna Telecom">☎ <span>99504 99288</span></a><a class="header-directions" href="https://maps.google.com/?q=Krishna%20Telecom%20%26%20Electronics%2C%20Simalwara%2C%20Rajasthan" target="_blank" rel="noopener">⌖ <span>Directions</span></a></div><button class="cart-button" id="openCart" type="button">🛒 Cart <b id="cartCount">0</b></button></div><nav class="category-nav"><div class="wrap" id="categoryNav"></div></nav></header>
@@ -30,6 +30,26 @@
 </section>
 
 <section class="warranty-strip wrap" aria-label="Warranty and service information"><div><span class="warranty-strip-icon">✓</span><span><strong>Warranty guidance</strong><small>Confirm exact manufacturer coverage</small></span></div><div><span class="warranty-strip-icon">⌂</span><span><strong>Installation support</strong><small>Ask about availability and charges</small></span></div><div><span class="warranty-strip-icon">☎</span><span><strong>After-sales help</strong><small>Contact our store for assistance</small></span></div></section><section class="benefits wrap"><div><b>📞</b><span><strong>Local assistance</strong><small>Call or WhatsApp us</small></span></div><div><b>⌂</b><span><strong>Visit our store</strong><small>Mandli Road, Simalwara</small></span></div><div><b>₹</b><span><strong>Current prices</strong><small>Confirmed before ordering</small></span></div></section>
+<section class="kt3d wrap" id="kt3d" aria-labelledby="kt3dTitle">
+ <div class="kt3d-copy">
+  <h2 id="kt3dTitle">Turn it around. Look inside.</h2>
+  <div class="kt3d-tabs" role="group" aria-label="Choose a product"><button type="button" data-kt3d="washer" aria-pressed="true">Washing machine</button><button type="button" data-kt3d="fridge" aria-pressed="false">Refrigerator</button><button type="button" data-kt3d="tv" aria-pressed="false">Television</button></div>
+  <h3 class="kt3d-name">Front load washing machine</h3>
+  <p class="kt3d-text">Open the door and look inside the drum before you come to the store.</p>
+  <div class="kt3d-buttons"><button class="kt3d-action" type="button">Open the door</button><a class="kt3d-link" href="category.html?category=Washing%20Machines">See washing machines </a></div>
+  <p class="kt3d-note">Illustrative 3D models. Design and features vary by brand and model.</p>
+ </div>
+ <div class="kt3d-stage"><img class="kt3d-poster" src="showcase-3d-poster.webp" alt="" loading="lazy"><span class="kt3d-hint">Drag to turn</span></div>
+</section>
+<script>
+/* Load the 3D showcase only when a visitor scrolls near it */
+(function(){
+ var root=document.getElementById('kt3d'),done=false;
+ function load(){if(done)return;done=true;var s=document.createElement('script');s.src='showcase-3d.js?v=1';s.onload=function(){if(!root.classList.contains('is-ready'))root.classList.add('is-static');};s.onerror=function(){root.classList.add('is-static');};document.body.appendChild(s);}
+ if(!('IntersectionObserver' in window)){load();return;}
+ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:'250px'});io.observe(root);
+})();
+</script>
 <section class="kt-promo-hub wrap" aria-label="Festival offers and flash sale">
  <div class="kt-promo-heading"><span class="kicker">SHOPPING SEASON</span><h2>Offers for every occasion</h2><p>Explore seasonal picks and ask the store to confirm current deals.</p></div>
  <div class="kt-promo-grid">
